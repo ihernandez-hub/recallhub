@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/outfit";
+@import "@fontsource/ibm-plex-sans";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: 'Outfit Variable', sans-serif;
+    --font-sans: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'JetBrains Mono Variable', monospace;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Warm parchment light theme — "Soft Utility with Warm Editorial Accents" */
+:root {
+    --background: #F9F8F5;
+    --foreground: #1E242B;
+    --card: #FFFFFF;
+    --card-foreground: #1E242B;
+    --popover: #FFFFFF;
+    --popover-foreground: #1E242B;
+    --primary: #3B4CCA;
+    --primary-foreground: #FFFFFF;
+    --secondary: #F2EFE9;
+    --secondary-foreground: #1E242B;
+    --muted: #F2EFE9;
+    --muted-foreground: #52606D;
+    --accent: #E0E7FF;
+    --accent-foreground: #3730A3;
+    --destructive: #DC2626;
+    --border: #E5E2DC;
+    --input: #DFDAD0;
+    --ring: #3B4CCA;
+    --chart-1: #3B4CCA;
+    --chart-2: #D97706;
+    --chart-3: #059669;
+    --chart-4: #7C3AED;
+    --chart-5: #D9532F;
+    --radius: 0.625rem;
+    --sidebar: #F2EFE9;
+    --sidebar-foreground: #1E242B;
+    --sidebar-primary: #3B4CCA;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #E5E2DC;
+    --sidebar-accent-foreground: #1E242B;
+    --sidebar-border: #DDD9D0;
+    --sidebar-ring: #3B4CCA;
+}
+
+/* Rich obsidian slate dark mode */
+.dark {
+    --background: #0F1216;
+    --foreground: #F2F5F8;
+    --card: #161B22;
+    --card-foreground: #F2F5F8;
+    --popover: #161B22;
+    --popover-foreground: #F2F5F8;
+    --primary: #8A94FF;
+    --primary-foreground: #0F1216;
+    --secondary: #1E2631;
+    --secondary-foreground: #F2F5F8;
+    --muted: #1E2631;
+    --muted-foreground: #9BA8B6;
+    --accent: #26314A;
+    --accent-foreground: #C7D2FE;
+    --destructive: #F87171;
+    --border: #1E2631;
+    --input: #242F3E;
+    --ring: #8A94FF;
+    --chart-1: #8A94FF;
+    --chart-2: #F59E0B;
+    --chart-3: #34D399;
+    --chart-4: #A78BFA;
+    --chart-5: #F87171;
+    --sidebar: #12161D;
+    --sidebar-foreground: #F2F5F8;
+    --sidebar-primary: #8A94FF;
+    --sidebar-primary-foreground: #0F1216;
+    --sidebar-accent: #1E2631;
+    --sidebar-accent-foreground: #F2F5F8;
+    --sidebar-border: #1E2631;
+    --sidebar-ring: #8A94FF;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    background-image: linear-gradient(rgb(249 248 245 / 0.82), rgb(249 248 245 / 0.82)), url('/fall-leaves-light.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    }
+  .dark body {
+    background-image: linear-gradient(rgb(15 18 22 / 0.88), rgb(15 18 22 / 0.88)), url('/fall-leaves-dark.jpg');
+    }
+  html {
+    @apply font-sans;
+    }
+}
+
+/* 3D flip-card study runner */
+.flip-scene {
+  perspective: 1400px;
+}
+.flip-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.flip-card.flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-face-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-card {
+    transition: opacity 0.2s ease;
+  }
+}
+
+/* Radiant AI pulse during generation */
+@keyframes ai-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(79 70 229 / 0.35); }
+  50% { box-shadow: 0 0 0 6px rgb(79 70 229 / 0.12); }
+}
+.ai-pulse {
+  animation: ai-pulse 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-pulse {
+    animation: none;
+  }
+}
