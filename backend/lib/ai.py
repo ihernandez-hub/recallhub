@@ -12,7 +12,11 @@ import uuid
 from typing import Any
 
 from fastapi import HTTPException
-from emergentintegrations.llm.chat import LlmChat, UserMessage
+try:
+    from emergentintegrations.llm.chat import LlmChat, UserMessage
+except ImportError:
+    LlmChat = None
+    UserMessage = None
 
 logger = logging.getLogger(__name__)
 
